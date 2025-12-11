@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS & Algorithms Dashboard</title>
+<style>
+/* --- GENERAL RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* --- BODY & BACKGROUND --- */
+body {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298, #00c6ff, #0072ff);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 250px;
+    background: rgba(0,0,0,0.6);
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 1px solid #00fff0;
+}
+
+.sidebar h2 {
+    margin-bottom: 2rem;
+    text-shadow: 0 0 8px #00fff0;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.sidebar button:hover {
+    background: #00fff0;
+    color: #000;
+    box-shadow: 0 0 20px #00fff0;
+}
+
+/* --- MAIN DASHBOARD --- */
+.main {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.main h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px #00fff0;
+}
+
+/* --- CARDS GRID (GENERAL) --- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: rgba(0,0,0,0.4);
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #00fff0;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px #00fff0;
+}
+
+.card h3 {
+    margin-bottom: 1rem;
+    text-shadow: 0 0 6px #00fff0;
+}
+
+.card pre {
+    background: rgba(0,0,0,0.3);
+    padding: 1rem;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+/* --- ACTIVE SECTION DISPLAY --- */
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+</style>
+</head>
+<body>
+
+<!-- --- SIDEBAR --- -->
+<div class="sidebar">
+    <h2>DSA PROJECT</h2>
+    <button onclick="showSection('algorithms')">Algorithms</button>
+    <button onclick="showSection('pseudocode')">Pseudocode</button>
+    <button onclick="showSection('data_structures')">Data Structures</button>
+</div>
+
+<!-- --- MAIN DASHBOARD --- -->
+<div class="main">
+    <h1>Dashboard</h1>
+
+    <!-- ALGORITHMS SECTION -->
+    <div id="algorithms" class="section active">
+        <div class="cards">
+            <!-- 10 Algorithm Cards -->
+            <div class="card"><h3>Bubble Sort</h3><pre><code>def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] &gt; arr[j+1]: arr[j], arr[j+1] = arr[j+1], arr[j]
+arr=[5,2,9,1,5]; bubble_sort(arr); print(arr)</code></pre></div>
+
+            <div class="card"><h3>Linear Search</h3><pre><code>def linear_search(arr, x):
+    for i in range(len(arr)):
+        if arr[i]==x: return i
+    return -1
+arr=[1,2,3,4,5]; print(linear_search(arr,3))</code></pre></div>
+
+            <div class="card"><h3>Binary Search</h3><pre><code>def binary_search(arr,x):
+    low,high=0,len(arr)-1
+    while low&lt;=high:
+        mid=(low+high)//2
+        if arr[mid]==x: return mid
+        elif arr[mid]&lt;x: low=mid+1
+        else: high=mid-1
+    return -1
+arr=[1,3,5,7,9]; print(binary_search(arr,5))</code></pre></div>
+
+            <div class="card"><h3>Selection Sort</h3><pre><code>def selection_sort(arr):
+    for i in range(len(arr)):
+        min_idx=i
+        for j in range(i+1,len(arr)):
+            if arr[j]&lt;arr[min_idx]: min_idx=j
+        arr[i],arr[min_idx]=arr[min_idx],arr[i]
+arr=[64,25,12,22,11]; selection_sort(arr); print(arr)</code></pre></div>
+
+            <div class="card"><h3>Insertion Sort</h3><pre><code>def insertion_sort(arr):
+    for i in range(1,len(arr)):
+        key=arr[i]; j=i-1
+        while j&gt;=0 and arr[j]&gt;key:
+            arr[j+1]=arr[j]; j-=1
+        arr[j+1]=key
+arr=[12,11,13,5,6]; insertion_sort(arr); print(arr)</code></pre></div>
+
+            <div class="card"><h3>Merge Sort</h3><pre><code>def merge_sort(arr):
+    if len(arr)&gt;1:
+        mid=len(arr)//2; L=arr[:mid]; R=arr[mid:]
+        merge_sort(L); merge_sort(R)
+        i=j=k=0
+        while i&lt;len(L) and j&lt;len(R):
+            if L[i]&lt;=R[j]: arr[k]=L[i]; i+=1
+            else: arr[k]=R[j]; j+=1
+            k+=1
+        while i&lt;len(L): arr[k]=L[i]; i+=1;k+=1
+        while j&lt;len(R): arr[k]=R[j]; j+=1;k+=1
+arr=[12,11,13,5,6,7]; merge_sort(arr); print(arr)</code></pre></div>
+
+            <div class="card"><h3>Quick Sort</h3><pre><code>def quick_sort(arr):
+    if len(arr)&lt;=1: return arr
+    pivot=arr[len(arr)//2]
+    left=[x for x in arr if x&lt;pivot]
+    middle=[x for x in arr if x==pivot]
+    right=[x for x in arr if x&gt;pivot]
+    return quick_sort(left)+middle+quick_sort(right)
+arr=[3,6,8,10,1,2,1]; print(quick_sort(arr))</code></pre></div>
+
+            <div class="card"><h3>DFS</h3><pre><code>def dfs(graph,start,visited=None):
+    if visited is None: visited=set()
+    visited.add(start)
+    for neighbor in graph[start]:
+        if neighbor not in visited: dfs(graph,neighbor,visited)
+    return visited
+graph={0:[1,2],1:[2],2:[0,3],3:[3]}; print(dfs(graph,0))</code></pre></div>
+
+            <div class="card"><h3>BFS</h3><pre><code>from collections import deque
+def bfs(graph,start):
+    visited=set(); queue=deque([start])
+    while queue:
+        node=queue.popleft()
+        if node not in visited:
+            visited.add(node)
+            queue.extend(graph[node])
+    return visited
+graph={0:[1,2],1:[2],2:[0,3],3:[3]}; print(bfs(graph,0))</code></pre></div>
+
+            <div class="card"><h3>Heap Sort</h3><pre><code>def heapify(arr,n,i):
+    largest=i; l=2*i+1; r=2*i+2
+    if l&lt;n and arr[i]&lt;arr[l]: largest=l
+    if r&lt;n and arr[largest]&lt;arr[r]: largest=r
+    if largest!=i: arr[i],arr[largest]=arr[largest],arr[i]; heapify(arr,n,largest)
+def heap_sort(arr):
+    n=len(arr)
+    for i in range(n//2-1,-1,-1): heapify(arr,n,i)
+    for i in range(n-1,0,-1):
+        arr[i],arr[0]=arr[0],arr[i]; heapify(arr,i,0)
+arr=[12,11,13,5,6,7]; heap_sort(arr); print(arr)</code></pre></div>
+        </div>
+    </div>
+
+    <!-- PSEUDOCODE SECTION -->
+    <div id="pseudocode" class="section">
+        <div class="cards">
+            <!-- 10 Pseudocode Cards -->
+            <div class="card"><h3>Factorial</h3><pre><code>FUNCTION Factorial(n)
+    IF n==0 OR n==1 RETURN 1
+    ELSE RETURN n*Factorial(n-1)
+END FUNCTION</code></pre></div>
+
+            <div class="card"><h3>Fibonacci</h3><pre><code>FUNCTION Fibonacci(n)
+    IF n==0 RETURN 0
+    IF n==1 RETURN 1
+    RETURN Fibonacci(n-1)+Fibonacci(n-2)
+END FUNCTION</code></pre></div>
+
+            <div class="card"><h3>Binary Search</h3><pre><code>FUNCTION BinarySearch(arr,x)
+    low=0; high=len(arr)-1
+    WHILE low<=high
+        mid=(low+high)/2
+        IF arr[mid]==x RETURN mid
+        ELSE IF arr[mid]&lt;x low=mid+1
+        ELSE high=mid-1
+    RETURN -1
+END FUNCTION</code></pre></div>
+
+            <div class="card"><h3>Linear Search</h3><pre><code>FUNCTION LinearSearch(arr,x)
+    FOR i=0 TO len(arr)-1
+        IF arr[i]==x RETURN i
+    RETURN -1
+END FUNCTION</code></pre></div>
+
+            <div class="card"><h3>Bubble Sort</h3><pre><code>FUNCTION BubbleSort(arr)
+    FOR i=0 TO len(arr)-1
+        FOR j=0 TO len(arr)-i-1
+            IF arr[j]&gt;arr[j+1] SWAP arr[j],arr[j+1]
+END FUNCTION</code></pre></div>
+
+            <div class="card"><h3>Selection Sort</h3><pre><code>FUNCTION SelectionSort(arr)
+    FOR i=0 TO len(arr)-1
+        min_idx=i
+        FOR j=i+1 TO len(arr)-1
+            IF arr[j]&lt;arr[min_idx] min_idx=j
+        SWAP arr[i],arr[min_idx]
+END FUNCTION</code></pre></div>
+
+            <div class="card"><h3>Insertion Sort</h3><pre><code>FUNCTION InsertionSort(arr)
+    FOR i=1 TO len(arr)-1
+        key=arr[i]; j=i-1
+        WHILE j>=0 AND arr[j]&gt;key
+            arr[j+1]=arr[j]; j=j-1
+        arr[j+1]=key
+END FUNCTION</code></pre></div>
+
+            <div class="card"><h3>Merge Sort</h3><pre><code>FUNCTION MergeSort(arr)
+    IF len(arr)>1
+        mid=len(arr)/2
+        L=arr[0:mid]; R=arr[mid:]
+        MergeSort(L); MergeSort(R)
+        i=j=k=0
+        WHILE i&lt;len(L) AND j&lt;len(R)
+            IF L[i]&lt;=R[j] arr[k]=L[i]; i=i+1
+            ELSE arr[k]=R[j]; j=j+1
+            k=k+1
+        WHILE i&lt;len(L) arr[k]=L[i]; i=i+1; k=k+1
+        WHILE j&lt;len(R) arr[k]=R[j]; j=j+1; k=k+1
+END FUNCTION</code></pre></div>
+
+            <div class="card"><h3>Quick Sort</h3><pre><code>FUNCTION QuickSort(arr)
+    IF len(arr)&lt;=1 RETURN arr
+    pivot=arr[len(arr)/2]
+    left=[x FOR x IN arr IF x&lt;pivot]
+    middle=[x FOR x IN arr IF x==pivot]
+    right=[x FOR x IN arr IF x&gt;pivot]
+    RETURN QuickSort(left)+middle+QuickSort(right)
+END FUNCTION</code></pre></div>
+
+            <div class="card"><h3>Heap Sort</h3><pre><code>FUNCTION HeapSort(arr)
+    BUILD_MAX_HEAP(arr)
+    FOR i=len(arr)-1 TO 0
+        SWAP arr[0],arr[i]
+        HEAPIFY(arr,0,i)
+END FUNCTION</code></pre></div>
+        </div>
+    </div>
+
+    <!-- DATA STRUCTURES SECTION -->
+    <div id="data_structures" class="section">
+        <div class="cards">
+            <div class="card"><h3>Array</h3><pre><code>
+arr = []
+
+def insert_element(arr, element):
+    arr.append(element)
+
+def delete_element(arr, element):
+    if element in arr:
+        arr.remove(element)
+
+def traverse(arr):
+    for item in arr:
+        print(item, end=' ')
+    print()
+
+insert_element(arr, 10)
+insert_element(arr, 20)
+print("Array after insertions:")
+traverse(arr)  
+delete_element(arr, 10)
+print("Array after deletion:")
+traverse(arr)</code></pre></div>
+
+            <div class="card"><h3>Stack (Push/Pop)</h3><pre><code>
+stack = []
+
+def push(stack, item):
+    stack.append(item)
+
+def pop(stack):
+    return stack.pop() if stack else None
+
+def peek(stack):
+    return stack[-1] if stack else None
+
+def is_empty(stack):
+    return len(stack) == 0
+
+precedence = {'+':1, '-':1, '*':2, '/':2, '^':3}
+
+def infix_to_postfix(expression):
+    result = []
+    stack = []
+    for char in expression:
+        if char.isalnum():
+            result.append(char)
+        elif char == '(':
+            push(stack, char)
+        elif char == ')':
+            while not is_empty(stack) and peek(stack) != '(':
+                result.append(pop(stack))
+            pop(stack)  # Remove '('
+        else:  # operator
+            while (not is_empty(stack) and peek(stack) != '(' and
+                   precedence.get(char, 0) <= precedence.get(peek(stack), 0)):
+                result.append(pop(stack))
+            push(stack, char)
+    while not is_empty(stack):
+        result.append(pop(stack))
+    return ''.join(result)
+
+def infix_to_prefix(expression):
+    
+    expression = expression[::-1]
+    
+    expression = ''.join(['(' if c == ')' else ')' if c == '(' else c for c in expression])
+    
+    postfix = infix_to_postfix(expression)
+    
+    prefix = postfix[::-1]
+    return prefix
+
+expr = "A*(B+C)/D"
+print("Infix expression:", expr)
+print("Postfix expression:", infix_to_postfix(expr))  
+print("Prefix expression:", infix_to_prefix(expr))    
+            </code></pre></div>
+
+            <div class="card"><h3>Queue</h3><pre><code>
+queue = []
+
+def enqueue(queue, item):
+    queue.append(item)
+
+def dequeue(queue):
+    return queue.pop(0) if queue else None
+
+enqueue(queue, 1)
+enqueue(queue, 2)
+print("Dequeued item:", dequeue(queue))  
+print("Queue after dequeue:", queue)   
+            </code></pre></div>
+
+            <div class="card"><h3>Tree Traversals</h3><pre><code>
+class Node:
+    def __init__(self, key):
+        self.left = None
+        self.right = None
+        self.val = key
+
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.val, end=' ')
+        inorder(root.right)
+
+def preorder(root):
+    if root:
+        print(root.val, end=' ')
+        preorder(root.left)
+        preorder(root.right)
+
+def postorder(root):
+    if root:
+        postorder(root.left)
+        postorder(root.right)
+        print(root.val, end=' ')
+
+root = Node(1)
+root.left = Node(2)
+root.right = Node(3)
+
+print("Inorder traversal:")
+inorder(root)  
+print()
+
+print("Preorder traversal:")
+preorder(root)  
+print()
+
+print("Postorder traversal:")
+postorder(root)  
+print()
+            </code></pre></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+}
+</script>
+</body>
+</html>
